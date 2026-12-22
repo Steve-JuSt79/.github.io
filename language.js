@@ -57,6 +57,14 @@ const translations = {
     privacySectionTitle: "Rechtliches & Datenschutz",
     privacyMoreText: "Weitere Informationen finden Sie in der",
     andText: "sowie im",
+    formName: "Name",
+    formReply: "Ihre E-Mail-Adresse",
+    formMessage: "Nachricht",
+    formSubmitPrivacy: "Nachricht verfassen",
+    formSubmitSupport: "Nachricht verfassen",
+    imprintContactText: "Über das Kontaktformular in der Support-Seite können Sie eine Nachricht verfassen.",
+    mailSubjectPrivacy: "Datenschutzanfrage",
+    mailSubjectSupport: "Supportanfrage",
     imprintPageTitle: "Impressum",
     imprintProviderTitle: "Angaben gemäß § 5 ECG / § 25 MedienG",
     imprintAddressLabel: "Anschrift",
@@ -126,6 +134,14 @@ const translations = {
     privacySectionTitle: "Legal & Privacy",
     privacyMoreText: "More information is available in our",
     andText: "and in our",
+    formName: "Name",
+    formReply: "Your email address",
+    formMessage: "Message",
+    formSubmitPrivacy: "Compose message",
+    formSubmitSupport: "Compose message",
+    imprintContactText: "You can compose a message using the contact form on the Support page.",
+    mailSubjectPrivacy: "Privacy inquiry",
+    mailSubjectSupport: "Support inquiry",
     imprintPageTitle: "Legal Notice",
     imprintProviderTitle: "Information pursuant to Austrian ECG / MedienG",
     imprintAddressLabel: "Address",
@@ -167,13 +183,6 @@ function setLanguage(language) {
     }
   });
 
-  const mail = ["steffen", "ei"].join(".") + "@" + ["icloud", "com"].join(".");
-  document.querySelectorAll("[data-email-link]").forEach((element) => {
-    const subjectKey = element.dataset.emailSubject;
-    const query = subjectKey && translations[selected][subjectKey] ? `?subject=${translations[selected][subjectKey]}` : "";
-    element.href = `mailto:${mail}${query}`;
-  });
-
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.language === selected));
   });
@@ -186,3 +195,41 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 });
 
 setLanguage(localStorage.getItem("bookshelf-language") || "de");
+
+function getRecipientAddress() {
+  const recipientParts = [
+    [98, 111, 111, 107, 115, 104, 101, 108, 102],
+    [46],
+    [97, 112, 112, 115, 117, 112, 112, 111, 114, 116],
+    [64],
+    [105, 99, 108, 111, 117, 100],
+    [46],
+    [99, 111, 109]
+  ];
+  return recipientParts
+    .map((part) => String.fromCharCode(...part))
+    .join("");
+}
+
+document.querySelectorAll("[data-contact-form]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const selected = document.documentElement.lang === "en" ? "en" : "de";
+    const page = document.body.dataset.page;
+    const subjectKey = page === "privacy" ? "mailSubjectPrivacy" : "mailSubjectSupport";
+    const subject = translations[selected][subjectKey];
+    const name = String(data.get("name") || "").trim();
+    const reply = String(data.get("reply") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    const body = [
+      `${selected === "en" ? "Name" : "Name"}: ${name}`,
+      `${selected === "en" ? "Email" : "E-Mail"}: ${reply}`,
+      "",
+      message
+    ].join("\n");
+
+    window.location.href =
+      `mailto:${getRecipientAddress()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+});

@@ -21,7 +21,15 @@
       <p data-i18n="supportIntro">Bei Fragen, technischen Problemen oder Verbesserungsvorschlägen zu bookShelf helfe ich gerne weiter.</p>
 
       <h2 data-i18n="contactSectionTitle">Kontakt</h2>
-      <p><a class="button" href="#" data-i18n="emailSupport" data-email-link data-email-subject="supportMailSubject">E-Mail an den Support</a></p>
+      <form class="contact-form" data-contact-form>
+        <label for="support-name" data-i18n="formName">Name</label>
+        <input id="support-name" name="name" autocomplete="name" required>
+        <label for="support-reply" data-i18n="formReply">Ihre E-Mail-Adresse</label>
+        <input id="support-reply" name="reply" type="email" autocomplete="email" required>
+        <label for="support-message" data-i18n="formMessage">Nachricht</label>
+        <textarea id="support-message" name="message" rows="6" required></textarea>
+        <button type="submit" class="button" data-i18n="formSubmitSupport">Nachricht verfassen</button>
+      </form>
       <p data-i18n="messagePrompt">Bitte nennen Sie in Ihrer Nachricht:</p>
       <ul>
         <li data-i18n="supportListOne">eine kurze Beschreibung des Problems oder der Frage</li>
