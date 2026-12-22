@@ -172,10 +172,13 @@ a {
   display: inline-block;
   padding: 10px 16px;
   border-radius: 10px;
+  border: 0;
   background: var(--accent);
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .contact-form {

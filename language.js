@@ -36,6 +36,7 @@ const translations = {
     supportIntro: "Bei Fragen, technischen Problemen oder Verbesserungsvorschlägen zu bookShelf helfe ich gerne weiter.",
     contactSectionTitle: "Kontakt",
     emailSupport: "E-Mail an den Support",
+    emailButton: "E-Mail verfassen",
     supportMailSubject: "Support%20bookShelf",
     messagePrompt: "Bitte nennen Sie in Ihrer Nachricht:",
     supportListOne: "eine kurze Beschreibung des Problems oder der Frage",
@@ -113,6 +114,7 @@ const translations = {
     supportIntro: "If you have questions, technical issues, bug reports, or suggestions for improvement regarding bookShelf, I am happy to help.",
     contactSectionTitle: "Contact",
     emailSupport: "Email support",
+    emailButton: "Compose email",
     supportMailSubject: "Support%20bookShelf",
     messagePrompt: "Please include the following in your message:",
     supportListOne: "a short description of the problem or question",
@@ -211,29 +213,13 @@ function getRecipientAddress() {
     .join("");
 }
 
-document.querySelectorAll("[data-email-link]").forEach((link) => {
-  link.href = `mailto:${getRecipientAddress()}`;
-});
-
-document.querySelectorAll("[data-contact-form]").forEach((form) => {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
+document.querySelectorAll("[data-email-button]").forEach((button) => {
+  button.addEventListener("click", () => {
     const selected = document.documentElement.lang === "en" ? "en" : "de";
     const page = document.body.dataset.page;
     const subjectKey = page === "privacy" ? "mailSubjectPrivacy" : "mailSubjectSupport";
     const subject = translations[selected][subjectKey];
-    const name = String(data.get("name") || "").trim();
-    const reply = String(data.get("reply") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    const body = [
-      `${selected === "en" ? "Name" : "Name"}: ${name}`,
-      `${selected === "en" ? "Email" : "E-Mail"}: ${reply}`,
-      "",
-      message
-    ].join("\n");
-
     window.location.href =
-      `mailto:${getRecipientAddress()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      `mailto:${getRecipientAddress()}?subject=${encodeURIComponent(subject)}`;
   });
 });
