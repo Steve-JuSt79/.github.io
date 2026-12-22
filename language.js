@@ -5,13 +5,15 @@ const translations = {
     privacyTitle: "Datenschutzerklärung",
     privacyDescription: "Informationen zur Datenverarbeitung",
     supportTitle: "Support",
-    supportDescription: "Hilfe und Kontakt",
+    supportDescription: "Hilfe, FAQ und Kontakt",
+    imprintTitle: "Impressum",
+    imprintDescription: "Angaben zum Anbieter",
     back: "Zurück zur Übersicht",
     privacyPageTitle: "Datenschutzerklärung",
     lastUpdated: "Letzte Aktualisierung",
     monthDecember: "Dezember",
     controllerTitle: "Verantwortlicher",
-    controllerName: "Bücherregal zum verwalten der eigenen Bibliothek",
+    controllerName: "DEIN VOR- UND NACHNAME",
     emailLabel: "E-Mail",
     dataTitle: "Welche Daten verarbeitet die App?",
     dataText: "Die App bookShelf erhebt, speichert oder übermittelt keine personenbezogenen Daten.",
@@ -28,7 +30,7 @@ const translations = {
     contactTitle: "Kontaktdaten bei Datenschutzfragen",
     contactText: "Bei Fragen zum Datenschutz wenden Sie sich bitte an",
     supportPageTitle: "Support",
-    supportIntro: "Bei Fragen, Problemen oder Verbesserungsvorschlägen hilft das Support-Team gerne weiter.",
+    supportIntro: "Bei Fragen, technischen Problemen, Fehlerberichten oder Verbesserungsvorschlägen unterstützen wir Sie gerne.",
     contactSectionTitle: "Kontakt",
     emailSupport: "E-Mail an den Support",
     supportMailSubject: "Support%20bookShelf",
@@ -41,10 +43,21 @@ const translations = {
     faqStorageText: "Die Daten werden lokal in der App auf Ihrem Gerät gespeichert. Sie werden nicht an den Entwickler oder Dritte übertragen.",
     faqDeleteTitle: "Wie kann ich meine Daten löschen?",
     faqDeleteText: "Sie können Daten in der App löschen oder die App vom Gerät entfernen. Beim Entfernen der App werden die lokal gespeicherten App-Daten gelöscht.",
+    faqPurchasesTitle: "Wie funktioniert der In-App-Kauf und die Wiederherstellung?",
+    faqPurchasesText: "Der einmalige In-App-Kauf wird vollständig über Ihren Apple-Account abgewickelt – es entsteht kein Abonnement. Wenn Sie die App auf einem neuen Gerät installieren oder neu einrichten, können Sie den Kauf über die Funktion „Käufe wiederherstellen“ in der App erneut freischalten. Rückerstattungen und Belege verwaltet direkt Apple.",
     faqSupportTitle: "Welche Informationen werden bei einer Support-Anfrage verarbeitet?",
     faqSupportText: "Über einen Kontakt per E-Mail erhalten wir die Informationen, die Sie in der Nachricht bereitstellen. Diese werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.",
     privacySectionTitle: "Datenschutz",
-    privacyMoreText: "Weitere Informationen finden Sie in der"
+    privacyMoreText: "Weitere Informationen finden Sie in der",
+    legalSectionTitle: "Rechtliches",
+    imprintPageTitle: "Impressum",
+    imprintProviderTitle: "Angaben gemäß § 5 ECG / § 25 MedienG",
+    imprintAddressLabel: "Anschrift",
+    imprintContactTitle: "Kontakt",
+    imprintDisclaimerTitle: "Haftung für Links & Inhalte",
+    imprintDisclaimerText: "Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.",
+    imprintDisputeTitle: "Verbraucherstreitbeilegung",
+    imprintDisputeText: "Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
   },
   en: {
     indexTitle: "App information",
@@ -52,13 +65,15 @@ const translations = {
     privacyTitle: "Privacy Policy",
     privacyDescription: "Information about data processing",
     supportTitle: "Support",
-    supportDescription: "Help and contact",
+    supportDescription: "Help, FAQ and contact",
+    imprintTitle: "Legal Notice",
+    imprintDescription: "Provider information",
     back: "Back to overview",
     privacyPageTitle: "Privacy Policy",
     lastUpdated: "Last updated",
     monthDecember: "December",
     controllerTitle: "Data controller",
-    controllerName: "Bücherregal zum verwalten der eigenen Bibliothek",
+    controllerName: "YOUR FIRST AND LAST NAME",
     emailLabel: "Email",
     dataTitle: "What data does the app process?",
     dataText: "The bookShelf app does not collect, store, or transmit any personal data.",
@@ -75,7 +90,7 @@ const translations = {
     contactTitle: "Privacy contact",
     contactText: "If you have any questions about privacy, please contact",
     supportPageTitle: "Support",
-    supportIntro: "If you have questions, problems, or suggestions for improvement, our support team is happy to help.",
+    supportIntro: "If you have questions, technical issues, bug reports, or suggestions for improvement, we are happy to help.",
     contactSectionTitle: "Contact",
     emailSupport: "Email support",
     supportMailSubject: "Support%20bookShelf",
@@ -88,10 +103,21 @@ const translations = {
     faqStorageText: "The data is stored locally within the app on your device. It is not transmitted to the developer or third parties.",
     faqDeleteTitle: "How can I delete my data?",
     faqDeleteText: "You can delete data within the app or remove the app from your device. Removing the app deletes the app data stored locally.",
+    faqPurchasesTitle: "How do the in-app purchase and restore work?",
+    faqPurchasesText: "The one-time in-app purchase is processed entirely through your Apple Account—there is no subscription. If you install or set up the app on a new device, you can unlock it again using the 'Restore Purchases' option in the app. Refunds and receipts are handled directly by Apple.",
     faqSupportTitle: "What information is processed for a support request?",
     faqSupportText: "When you contact us by email, we receive the information you provide in the message. It is used only to handle your request.",
     privacySectionTitle: "Privacy",
-    privacyMoreText: "More information is available in our"
+    privacyMoreText: "More information is available in our",
+    legalSectionTitle: "Legal",
+    imprintPageTitle: "Legal Notice",
+    imprintProviderTitle: "Information pursuant to Austrian ECG / MedienG",
+    imprintAddressLabel: "Address",
+    imprintContactTitle: "Contact",
+    imprintDisclaimerTitle: "Liability for Links and Content",
+    imprintDisclaimerText: "Despite careful content control, we assume no liability for the content of external links. The operators of the linked pages are solely responsible for their content.",
+    imprintDisputeTitle: "Consumer Dispute Resolution",
+    imprintDisputeText: "We are neither obligated nor willing to participate in dispute resolution proceedings before a consumer arbitration board."
   }
 };
 
@@ -103,6 +129,8 @@ function setLanguage(language) {
     document.title = `${selected === "de" ? "Datenschutzerklärung" : "Privacy Policy"} – bookShelf`;
   } else if (page === "support") {
     document.title = `Support – bookShelf`;
+  } else if (page === "imprint") {
+    document.title = `${selected === "de" ? "Impressum" : "Legal Notice"} – bookShelf`;
   } else {
     document.title = selected === "de" ? "bookShelf – Informationen" : "bookShelf – App Information";
   }
