@@ -181,6 +181,18 @@ a {
   cursor: pointer;
 }
 
+.contact-box {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.contact-box p:last-child {
+  margin-bottom: 0;
+}
+
 .contact-form {
   display: grid;
   gap: 18px;
