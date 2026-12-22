@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bookShelf</title>
+    <meta name="description" content="Support und Datenschutzhinweise für die App bookShelf.">
+    <link rel="icon" href="appicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="appicon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="index">
+    <div class="language-switch" aria-label="Sprache">
+      <button type="button" data-language="de" aria-pressed="true">DE</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <main class="page">
+      <header class="hero">
+        <img class="app-icon" src="appicon.png" alt="App-Icon bookShelf">
+        <p class="eyebrow">bookShelf</p>
+        <h1 data-i18n="indexTitle">Informationen zur App</h1>
+      </header>
+
+      <nav class="card-grid" aria-label="App-Informationen" data-i18n-aria="navigationLabel">
+        <a class="card" href="datenschutz.html">
+          <span data-i18n="privacyTitle">Datenschutzerklärung</span>
+          <small data-i18n="privacyDescription">Informationen zur Datenverarbeitung</small>
+        </a>
+        <a class="card" href="support.html">
+          <span data-i18n="supportTitle">Support</span>
+          <small data-i18n="supportDescription">Hilfe und Kontakt</small>
+        </a>
+      </nav>
+    </main>
+    <script src="language.js"></script>
+  </body>
+</html>
