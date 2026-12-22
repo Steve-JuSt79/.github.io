@@ -167,14 +167,13 @@ function setLanguage(language) {
     }
   });
 
-  const mail = "steffen.ei@icloud.com";
+  const mail = ["steffen", "ei"].join(".") + "@" + ["icloud", "com"].join(".");
   document.querySelectorAll("[data-email-link]").forEach((element) => {
     const subjectKey = element.dataset.emailSubject;
     const query = subjectKey && translations[selected][subjectKey] ? `?subject=${translations[selected][subjectKey]}` : "";
     element.href = `mailto:${mail}${query}`;
-    if (!element.dataset.i18n) {
-      element.textContent = mail;
-    }
+    const textElement = element.querySelector("[data-email-text]");
+    if (textElement) textElement.textContent = mail;
   });
 
   document.querySelectorAll("[data-language]").forEach((button) => {
