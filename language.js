@@ -172,8 +172,6 @@ function setLanguage(language) {
     const subjectKey = element.dataset.emailSubject;
     const query = subjectKey && translations[selected][subjectKey] ? `?subject=${translations[selected][subjectKey]}` : "";
     element.href = `mailto:${mail}${query}`;
-    const textElement = element.querySelector("[data-email-text]");
-    if (textElement) textElement.textContent = mail;
   });
 
   document.querySelectorAll("[data-language]").forEach((button) => {
