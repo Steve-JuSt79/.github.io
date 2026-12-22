@@ -47,12 +47,20 @@
 
       <h2 data-i18n="contactTitle">Kontakt bei Datenschutzfragen</h2>
       <form class="contact-form" data-contact-form>
-        <label for="privacy-name" data-i18n="formName">Name</label>
-        <input id="privacy-name" name="name" autocomplete="name" required>
-        <label for="privacy-reply" data-i18n="formReply">Ihre E-Mail-Adresse</label>
-        <input id="privacy-reply" name="reply" type="email" autocomplete="email" required>
-        <label for="privacy-message" data-i18n="formMessage">Nachricht</label>
-        <textarea id="privacy-message" name="message" rows="6" required></textarea>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="privacy-name" data-i18n="formName">Name</label>
+            <input id="privacy-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="privacy-reply" data-i18n="formReply">Ihre E-Mail-Adresse</label>
+            <input id="privacy-reply" name="reply" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="privacy-message" data-i18n="formMessage">Nachricht</label>
+          <textarea id="privacy-message" name="message" rows="7" required></textarea>
+        </div>
         <button type="submit" class="button" data-i18n="formSubmitPrivacy">Nachricht verfassen</button>
       </form>
     </main>
