@@ -167,7 +167,7 @@ function setLanguage(language) {
     }
   });
 
-  const mail = ["steffen.ei", "icloud.com"].join("@");
+  const mail = "steffen.ei@icloud.com";
   document.querySelectorAll("[data-email-link]").forEach((element) => {
     const subjectKey = element.dataset.emailSubject;
     const query = subjectKey && translations[selected][subjectKey] ? `?subject=${translations[selected][subjectKey]}` : "";
