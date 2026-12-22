@@ -211,6 +211,10 @@ function getRecipientAddress() {
     .join("");
 }
 
+document.querySelectorAll("[data-email-link]").forEach((link) => {
+  link.href = `mailto:${getRecipientAddress()}`;
+});
+
 document.querySelectorAll("[data-contact-form]").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
