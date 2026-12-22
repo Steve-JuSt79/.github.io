@@ -14,6 +14,7 @@ const translations = {
     monthDecember: "Dezember",
     controllerTitle: "Verantwortlicher",
     controllerName: "Steffen Eichler",
+    countryLabel: "Österreich",
     emailLabel: "E-Mail",
     dataTitle: "Welche Daten verarbeitet die App?",
     dataText: "Die App bookShelf erfordert keine Registrierung und legt kein Benutzerkonto an. Alle eingegebenen Bücher, Notizen, Bewertungen, Lesefortschritte, Wunschlisten-Einträge und eigenen Cover-Bilder werden ausschließlich lokal auf Ihrem Gerät gespeichert.",
@@ -82,6 +83,7 @@ const translations = {
     monthDecember: "December",
     controllerTitle: "Data Controller",
     controllerName: "Steffen Eichler",
+    countryLabel: "Austria",
     emailLabel: "Email",
     dataTitle: "What data does the app process?",
     dataText: "The bookShelf app does not require registration or create a user account. All books, notes, ratings, reading progress, wish list entries, and custom cover images you enter are stored exclusively locally on your device.",
@@ -165,10 +167,13 @@ function setLanguage(language) {
     }
   });
 
-  document.querySelectorAll("[data-i18n-href]").forEach((element) => {
-    const key = element.dataset.i18nHref;
-    if (translations[selected][key]) {
-      element.href = `mailto:steffen.ei@icloud.com?subject=${translations[selected][key]}`;
+  const mail = ["steffen.ei", "icloud.com"].join("@");
+  document.querySelectorAll("[data-email-link]").forEach((element) => {
+    const subjectKey = element.dataset.emailSubject;
+    const query = subjectKey && translations[selected][subjectKey] ? `?subject=${translations[selected][subjectKey]}` : "";
+    element.href = `mailto:${mail}${query}`;
+    if (!element.dataset.i18n) {
+      element.textContent = mail;
     }
   });
 
