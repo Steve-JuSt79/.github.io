@@ -323,8 +323,32 @@ function getRecipientAddress() {
 
 document.querySelectorAll("[data-imprint-email]").forEach((link) => {
   const address = getRecipientAddress();
-  link.textContent = address;
   link.href = `mailto:${address}`;
+  const canvas = link.querySelector("canvas");
+  const accessibleText = link.querySelector("[data-email-accessible]");
+  accessibleText.textContent = address;
+
+  const context = canvas.getContext("2d");
+  if (!context) {
+    canvas.hidden = true;
+    accessibleText.classList.remove("sr-only");
+    return;
+  }
+
+  const height = 24;
+  const font = getComputedStyle(link).font || "700 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  context.font = font;
+  const width = Math.ceil(context.measureText(address).width) + 4;
+  const pixelRatio = window.devicePixelRatio || 1;
+  canvas.width = width * pixelRatio;
+  canvas.height = height * pixelRatio;
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  context.scale(pixelRatio, pixelRatio);
+  context.font = font;
+  context.fillStyle = getComputedStyle(document.body).color || "#402e24";
+  context.textBaseline = "middle";
+  context.fillText(address, 0, height / 2);
 });
 
 document.querySelectorAll("[data-email-button]").forEach((button) => {
