@@ -1,6 +1,6 @@
 # .github.io
 
-Statische GitHub-Pages-Seiten für die App **bookShelf**:
+Statische GitHub-Pages-Seiten für die App **BookAlcove**:
 
 - [`index.html`](index.html) – Übersicht
 - [`datenschutz.html`](datenschutz.html) – Datenschutzerklärung

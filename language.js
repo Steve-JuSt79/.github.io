@@ -17,7 +17,7 @@ const translations = {
     countryLabel: "Österreich",
     emailLabel: "E-Mail",
     dataTitle: "Welche Daten verarbeitet die App?",
-    dataText: "Die App bookShelf erfordert keine Registrierung und legt kein Benutzerkonto an. Alle eingegebenen Bücher, Notizen, Bewertungen, Lesefortschritte, Wunschlisten-Einträge und eigenen Cover-Bilder werden ausschließlich lokal auf Ihrem Gerät gespeichert.",
+    dataText: "Die App BookAlcove erfordert keine Registrierung und legt kein Benutzerkonto an. Alle eingegebenen Bücher, Notizen, Bewertungen, Lesefortschritte, Wunschlisten-Einträge und eigenen Cover-Bilder werden ausschließlich lokal auf Ihrem Gerät gespeichert.",
     localTitle: "Lokale Daten & Backups",
     localText: "Vom Nutzer erfasste Bibliotheksdaten werden ausschließlich in der App (und im lokalen App-Group-Speicher für das Homescreen-Widget) auf dem jeweiligen Gerät verarbeitet. Optional erstellte JSON-Backups werden vom Nutzer selbst verwaltet und nicht an den Verantwortlichen übertragen.",
     apiTitle: "Abruf von Buchdaten & Covern (Drittanbieter-Schnittstellen)",
@@ -25,20 +25,20 @@ const translations = {
     cameraTitle: "Kamera & Fotomediathek",
     cameraText: "Der Zugriff auf die Kamera erfolgt ausschließlich zum Scannen von ISBN-Barcodes und zum Abfotografieren eigener Buchcover. Der Zugriff auf die Fotomediathek dient ausschließlich der Auswahl eigener Coverbilder. Alle Fotos verbleiben lokal auf Ihrem Gerät.",
     purchasesTitle: "In-App-Käufe (Apple StoreKit)",
-    purchasesText: "Die Freischaltung von bookShelf Pro erfolgt ausschließlich über das In-App-Kaufsystem von Apple (App Store). Zahlungsdaten werden vollständig durch Apple verarbeitet; der Verantwortliche erhält keinen Zugriff auf Zahlungsinformationen.",
+    purchasesText: "Die Freischaltung von BookAlcove Pro erfolgt ausschließlich über das In-App-Kaufsystem von Apple (App Store). Zahlungsdaten werden vollständig durch Apple verarbeitet; der Verantwortliche erhält keinen Zugriff auf Zahlungsinformationen.",
     analyticsTitle: "Analyse und Werbung",
-    analyticsText: "bookShelf verwendet keine Analyse- oder Werbedienste und setzt keine Werbetracker ein.",
+    analyticsText: "BookAlcove verwendet keine Analyse- oder Werbedienste und setzt keine Werbetracker ein.",
     deletionTitle: "Deaktivierung oder Löschung",
     deletionText: "Durch das Löschen der App werden alle in der App lokal gespeicherten Daten vom Gerät entfernt.",
     contactTitle: "Kontaktdaten bei Datenschutzfragen",
     contactText: "Bei Fragen zum Datenschutz wenden Sie sich bitte an",
     privacyContactText: "Bei Fragen zur Verarbeitung Ihrer Daten können Sie uns eine E-Mail senden.",
     supportPageTitle: "Support & Hilfe",
-    supportIntro: "Bei Fragen, technischen Problemen oder Verbesserungsvorschlägen zu bookShelf helfe ich gerne weiter.",
+    supportIntro: "Bei Fragen, technischen Problemen oder Verbesserungsvorschlägen zu BookAlcove helfe ich gerne weiter.",
     contactSectionTitle: "Kontakt",
     emailSupport: "E-Mail an den Support",
     emailButton: "E-Mail verfassen",
-    supportMailSubject: "Support%20bookShelf",
+    supportMailSubject: "Support%20BookAlcove",
     messagePrompt: "Bitte nennen Sie in Ihrer Nachricht:",
     supportListOne: "eine kurze Beschreibung des Problems oder der Frage",
     supportListTwo: "Ihr Gerätemodell sowie die installierte iOS-/iPadOS-Version",
@@ -48,10 +48,10 @@ const translations = {
     faqStorageText: "Alle Ihre Bücher, Notizen, Bewertungen, Lesefortschritte, Wunschlisten-Einträge und eigenen Cover-Fotos werden lokal auf Ihrem Gerät gespeichert. Lediglich wenn Sie aktiv nach einer ISBN, einem Titel oder einem Autor suchen, wird der Suchbegriff verschlüsselt (HTTPS) an öffentliche Buchkataloge (Google Books, Deutsche Nationalbibliothek, Open Library) gesendet.",
     faqBackupTitle: "Wie kann ich meine Bibliothek sichern oder auf ein neues Gerät übertragen?",
     faqBackupText: "Öffnen Sie in der App oben rechts die Einstellungen (Regler-Symbol) und tippen Sie unter „Datensicherung (JSON)“ auf „Backup exportieren“. Dabei werden alle Bücher, Cover-Bilder, Einstellungen und Ihre Wunschliste in einer JSON-Datei gesichert, die Sie jederzeit über „Backup importieren“ wieder einspielen können.",
-    faqProTitle: "Wie stelle ich bookShelf Pro auf einem neuen Gerät wieder her?",
+    faqProTitle: "Wie stelle ich BookAlcove Pro auf einem neuen Gerät wieder her?",
     faqProText: "Öffnen Sie in der App die Pro-Ansicht (z. B. über die Einstellungen oder das Statistik-Symbol) und tippen Sie unten auf „Käufe wiederherstellen“, während Sie mit derselben Apple-ID angemeldet sind.",
     faqWidgetTitle: "Warum zeigt das Homescreen-Widget noch nicht meine neuesten Bücher an?",
-    faqWidgetText: "Öffnen Sie die Haupt-App nach dem Hinzufügen des Widgets einmal kurz, damit der aktuelle Regal-Stand und die Cover-Vorschauen synchronisiert werden. Hinweis: Die Homescreen-Widgets sind Teil von bookShelf Pro.",
+    faqWidgetText: "Öffnen Sie die Haupt-App nach dem Hinzufügen des Widgets einmal kurz, damit der aktuelle Regal-Stand und die Cover-Vorschauen synchronisiert werden. Hinweis: Die Homescreen-Widgets sind Teil von BookAlcove Pro.",
     faqDeleteTitle: "Wie kann ich meine Daten löschen?",
     faqDeleteText: "Sie können einzelne Bücher oder die gesamte Wunschliste direkt in der App löschen oder die App vom Gerät entfernen. Beim Entfernen der App werden alle lokal gespeicherten Daten vollständig gelöscht.",
     faqSupportTitle: "Welche Informationen werden bei einer Support-Anfrage verarbeitet?",
@@ -96,7 +96,7 @@ const translations = {
     countryLabel: "Austria",
     emailLabel: "Email",
     dataTitle: "What data does the app process?",
-    dataText: "The bookShelf app does not require registration or create a user account. All books, notes, ratings, reading progress, wish list entries, and custom cover images you enter are stored exclusively locally on your device.",
+    dataText: "The BookAlcove app does not require registration or create a user account. All books, notes, ratings, reading progress, wish list entries, and custom cover images you enter are stored exclusively locally on your device.",
     localTitle: "Local Data & Backups",
     localText: "Library data entered by the user is processed and stored solely within the app (and the local App Group container for the home screen widget) on the respective device. Optional JSON backups are managed directly by the user and are never transmitted to the developer.",
     apiTitle: "Book Metadata & Cover Lookup (Third-Party APIs)",
@@ -104,20 +104,20 @@ const translations = {
     cameraTitle: "Camera & Photo Library",
     cameraText: "Camera access is used solely to scan ISBN barcodes and take photos of your own book covers. Photo library access is used solely to select existing cover images. All photos remain locally on your device.",
     purchasesTitle: "In-App Purchases (Apple StoreKit)",
-    purchasesText: "Unlocking bookShelf Pro is processed exclusively through Apple's In-App Purchase system (App Store). Payment details are handled entirely by Apple; the developer has no access to payment information.",
+    purchasesText: "Unlocking BookAlcove Pro is processed exclusively through Apple's In-App Purchase system (App Store). Payment details are handled entirely by Apple; the developer has no access to payment information.",
     analyticsTitle: "Analytics and Advertising",
-    analyticsText: "bookShelf does not use analytics or advertising services and does not use advertising trackers.",
+    analyticsText: "BookAlcove does not use analytics or advertising services and does not use advertising trackers.",
     deletionTitle: "Disabling or Deletion",
     deletionText: "Deleting the app removes all locally stored app data from your device.",
     contactTitle: "Privacy Contact",
     contactText: "If you have any questions about privacy, please contact",
     privacyContactText: "If you have questions about how your data is processed, you can send us an email.",
     supportPageTitle: "Support & Help",
-    supportIntro: "If you have questions, technical issues, bug reports, or suggestions for improvement regarding bookShelf, I am happy to help.",
+    supportIntro: "If you have questions, technical issues, bug reports, or suggestions for improvement regarding BookAlcove, I am happy to help.",
     contactSectionTitle: "Contact",
     emailSupport: "Email support",
     emailButton: "Compose email",
-    supportMailSubject: "Support%20bookShelf",
+    supportMailSubject: "Support%20BookAlcove",
     messagePrompt: "Please include the following in your message:",
     supportListOne: "a short description of the problem or question",
     supportListTwo: "your device model and installed iOS/iPadOS version",
@@ -127,10 +127,10 @@ const translations = {
     faqStorageText: "All books, notes, ratings, reading progress, wish list entries, and custom cover photos are stored locally on your device. Only when you actively search for an ISBN, title, or author is the search term sent securely (HTTPS) to public book catalogs (Google Books, Deutsche Nationalbibliothek, and Open Library).",
     faqBackupTitle: "How can I back up or transfer my library to a new device?",
     faqBackupText: "Open Settings (the slider icon) in the app's upper-right corner and tap 'Export Backup' under 'Data Backup (JSON)'. This saves all books, cover images, settings, and your wish list in a JSON file that you can restore at any time using 'Import Backup'.",
-    faqProTitle: "How do I restore bookShelf Pro on a new device?",
+    faqProTitle: "How do I restore BookAlcove Pro on a new device?",
     faqProText: "Open the Pro view in the app (for example through Settings or the statistics icon) and tap 'Restore Purchases' while signed in with the same Apple ID.",
     faqWidgetTitle: "Why does the home screen widget not show my newest books yet?",
-    faqWidgetText: "Open the main app briefly after adding the widget so the latest shelf state and cover previews can synchronize. Home screen widgets are part of bookShelf Pro.",
+    faqWidgetText: "Open the main app briefly after adding the widget so the latest shelf state and cover previews can synchronize. Home screen widgets are part of BookAlcove Pro.",
     faqDeleteTitle: "How can I delete my data?",
     faqDeleteText: "You can delete individual books or the entire wish list directly in the app, or remove the app from your device. Removing the app deletes all locally stored data.",
     faqSupportTitle: "What information is processed for a support request?",
@@ -164,13 +164,13 @@ function setLanguage(language) {
   document.documentElement.lang = selected;
   const page = document.body.dataset.page;
   if (page === "privacy") {
-    document.title = `${selected === "de" ? "Datenschutzerklärung" : "Privacy Policy"} – bookShelf`;
+    document.title = `${selected === "de" ? "Datenschutzerklärung" : "Privacy Policy"} – BookAlcove`;
   } else if (page === "support") {
-    document.title = `Support – bookShelf`;
+    document.title = `Support – BookAlcove`;
   } else if (page === "imprint") {
-    document.title = `${selected === "de" ? "Impressum" : "Legal Notice"} – bookShelf`;
+    document.title = `${selected === "de" ? "Impressum" : "Legal Notice"} – BookAlcove`;
   } else {
-    document.title = selected === "de" ? "bookShelf – Informationen" : "bookShelf – App Information";
+    document.title = selected === "de" ? "BookAlcove – Informationen" : "BookAlcove – App Information";
   }
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -191,20 +191,20 @@ function setLanguage(language) {
     button.setAttribute("aria-pressed", String(button.dataset.language === selected));
   });
 
-  localStorage.setItem("bookshelf-language", selected);
+  localStorage.setItem("bookalcove-language", selected);
 }
 
 document.querySelectorAll("[data-language]").forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
-setLanguage(localStorage.getItem("bookshelf-language") || "de");
+setLanguage(localStorage.getItem("bookalcove-language") || "de");
 
 function getRecipientAddress() {
   const recipientParts = [
-    [98, 111, 111, 107, 115, 104, 101, 108, 102],
+    [98, 111, 111, 107, 97, 108, 99, 111, 118, 101],
     [46],
-    [97, 112, 112, 115, 117, 112, 112, 111, 114, 116],
+    [115, 117, 112, 112, 111, 114, 116],
     [64],
     [105, 99, 108, 111, 117, 100],
     [46],
