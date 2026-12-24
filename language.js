@@ -341,6 +341,12 @@ function getRecipientAddress() {
     .join("");
 }
 
+document.querySelectorAll("[data-imprint-email]").forEach((link) => {
+  const address = getRecipientAddress();
+  link.textContent = address;
+  link.href = `mailto:${address}`;
+});
+
 document.querySelectorAll("[data-email-button]").forEach((button) => {
   button.addEventListener("click", () => {
     const selected = document.documentElement.lang === "en" ? "en" : "de";

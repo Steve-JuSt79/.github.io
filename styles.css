@@ -114,6 +114,10 @@ a {
   color: var(--accent);
 }
 
+a[data-imprint-email] {
+  font-weight: 700;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
