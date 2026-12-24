@@ -1,6 +1,32 @@
 const translations = {
   de: {
-    indexTitle: "Informationen zur App",
+    indexTitle: "Dein digitales Bücherregal",
+    appIconAlt: "App-Icon BookAlcove",
+    heroDescription: "Sammle, organisiere und entdecke deine Bücher – an einem Ort, der sich wie deiner anfühlt.",
+    galleryEyebrow: "Ein Blick in die App",
+    galleryTitle: "Deine Bücher, dein persönliches Regal",
+    galleryDescription: "Entdecke die wichtigsten Funktionen von BookAlcove.",
+    galleryLabel: "BookAlcove App-Screenshots",
+    screenshotEmptyAlt: "Leeres Bücherregal in BookAlcove",
+    screenshotEmptyCaption: "Starte mit deinem eigenen Bücherregal",
+    screenshotAddAlt: "Ein neues Buch per ISBN hinzufügen",
+    screenshotAddCaption: "Bücher schnell per ISBN erfassen",
+    screenshotSingleAlt: "Bücherregal mit einem Buch",
+    screenshotSingleCaption: "Deine Sammlung auf einen Blick",
+    screenshotCollectionAlt: "Gefülltes Bücherregal in BookAlcove",
+    screenshotCollectionCaption: "Ein Zuhause für deine ganze Sammlung",
+    screenshotWishlistAlt: "Bücher auf der BookAlcove-Wunschliste",
+    screenshotWishlistCaption: "Behalte deine nächsten Entdeckungen im Blick",
+    themesEyebrow: "Dein Regal, dein Stil",
+    themesTitle: "Mach es dir gemütlich",
+    themesDescription: "Stimmungsvolle Regaldesigns geben deiner digitalen Bibliothek eine persönliche Note.",
+    themesLabel: "Regaldesigns",
+    themeAutumnAlt: "Warmes Regaldesign mit Herbstfarben",
+    themeAutumnCaption: "Warme Herbststimmung",
+    themeBlossomAlt: "Grünes Regaldesign mit Blüten",
+    themeBlossomCaption: "Frühlingshafte Blüten",
+    themeWinterAlt: "Blaues Regaldesign mit winterlichen Lichtern",
+    themeWinterCaption: "Winterliche Lichter",
     navigationLabel: "App-Informationen",
     privacyTitle: "Datenschutzerklärung",
     privacyDescription: "Informationen zur Datenverarbeitung",
@@ -79,7 +105,33 @@ const translations = {
     imprintDisputeText: "Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
   },
   en: {
-    indexTitle: "App Information",
+    indexTitle: "Your personal library",
+    appIconAlt: "BookAlcove app icon",
+    heroDescription: "Collect, organize, and discover your books in a space that feels like yours.",
+    galleryEyebrow: "Take a look inside",
+    galleryTitle: "Your books, your own little alcove",
+    galleryDescription: "Explore the features that make BookAlcove your personal library.",
+    galleryLabel: "BookAlcove app screenshots",
+    screenshotEmptyAlt: "An empty shelf in BookAlcove",
+    screenshotEmptyCaption: "Start with a shelf of your own",
+    screenshotAddAlt: "Adding a new book by ISBN",
+    screenshotAddCaption: "Add books quickly by ISBN",
+    screenshotSingleAlt: "A shelf with one book",
+    screenshotSingleCaption: "Your collection at a glance",
+    screenshotCollectionAlt: "A full shelf in BookAlcove",
+    screenshotCollectionCaption: "A home for your whole collection",
+    screenshotWishlistAlt: "Books on the BookAlcove wishlist",
+    screenshotWishlistCaption: "Keep track of your next discoveries",
+    themesEyebrow: "Your shelf, your style",
+    themesTitle: "Make yourself at home",
+    themesDescription: "Atmospheric shelf designs give your digital library a personal touch.",
+    themesLabel: "Shelf designs",
+    themeAutumnAlt: "A warm shelf design in autumn colors",
+    themeAutumnCaption: "Cozy autumn",
+    themeBlossomAlt: "A green shelf design with blossoms",
+    themeBlossomCaption: "Spring blossoms",
+    themeWinterAlt: "A blue shelf design with winter lights",
+    themeWinterCaption: "Winter lights",
     navigationLabel: "App Information",
     privacyTitle: "Privacy Policy",
     privacyDescription: "Information about data processing",
@@ -184,6 +236,13 @@ function setLanguage(language) {
     const key = element.dataset.i18nAria;
     if (translations[selected][key]) {
       element.setAttribute("aria-label", translations[selected][key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const key = element.dataset.i18nAlt;
+    if (translations[selected][key]) {
+      element.setAttribute("alt", translations[selected][key]);
     }
   });
 
