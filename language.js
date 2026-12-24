@@ -5,13 +5,24 @@ const translations = {
     heroDescription: "Sammle, organisiere und entdecke deine Bücher – an einem Ort, der sich wie deiner anfühlt.",
     galleryEyebrow: "Dein Regal, dein Stil",
     galleryTitle: "Mach es dir gemütlich",
-    galleryDescription: "Entdecke die saisonalen Regaldesigns von BookAlcove.",
+    galleryDescription: "Lass dich von den Regaldesigns inspirieren und wirf einen Blick in die App.",
     sliderLabel: "BookAlcove-Bildergalerie",
-    sliderPrevious: "Vorheriges Bild",
-    sliderNext: "Nächstes Bild",
-    sliderDotsLabel: "Bild auswählen",
-    sliderSlideLabel: "Bild anzeigen",
-    sliderStatus: "Bild {current} von {total}",
+    sliderViewport: "Bildergalerie horizontal verschieben",
+    sliderStatus: "3 Regaldesigns und 5 App-Ansichten",
+    sliderPauseLabel: "Automatischen Bildlauf pausieren",
+    sliderResumeLabel: "Automatischen Bildlauf fortsetzen",
+    sliderPauseButton: "Pause",
+    sliderResumeButton: "Fortsetzen",
+    screenshotEmptyAlt: "Leeres Bücherregal in BookAlcove",
+    screenshotEmptyCaption: "Starte mit deinem eigenen Bücherregal",
+    screenshotAddAlt: "Ein neues Buch per ISBN hinzufügen",
+    screenshotAddCaption: "Bücher schnell per ISBN erfassen",
+    screenshotSingleAlt: "Bücherregal mit einem Buch",
+    screenshotSingleCaption: "Deine Sammlung auf einen Blick",
+    screenshotCollectionAlt: "Gefülltes Bücherregal in BookAlcove",
+    screenshotCollectionCaption: "Ein Zuhause für deine ganze Sammlung",
+    screenshotWishlistAlt: "Bücher auf der BookAlcove-Wunschliste",
+    screenshotWishlistCaption: "Behalte deine nächsten Entdeckungen im Blick",
     themeAutumnAlt: "Warmes Regaldesign mit Herbstfarben",
     themeAutumnCaption: "Warme Herbststimmung",
     themeBlossomAlt: "Grünes Regaldesign mit Blüten",
@@ -101,13 +112,24 @@ const translations = {
     heroDescription: "Collect, organize, and discover your books in a space that feels like yours.",
     galleryEyebrow: "Your shelf, your style",
     galleryTitle: "Make yourself at home",
-    galleryDescription: "Explore BookAlcove's seasonal shelf designs.",
+    galleryDescription: "Get inspired by the shelf designs and take a look inside the app.",
     sliderLabel: "BookAlcove image gallery",
-    sliderPrevious: "Previous image",
-    sliderNext: "Next image",
-    sliderDotsLabel: "Choose an image",
-    sliderSlideLabel: "Show image",
-    sliderStatus: "Image {current} of {total}",
+    sliderViewport: "Scroll the image gallery horizontally",
+    sliderStatus: "3 shelf designs and 5 app views",
+    sliderPauseLabel: "Pause automatic image scroll",
+    sliderResumeLabel: "Resume automatic image scroll",
+    sliderPauseButton: "Pause",
+    sliderResumeButton: "Resume",
+    screenshotEmptyAlt: "An empty shelf in BookAlcove",
+    screenshotEmptyCaption: "Start with a shelf of your own",
+    screenshotAddAlt: "Adding a new book by ISBN",
+    screenshotAddCaption: "Add books quickly by ISBN",
+    screenshotSingleAlt: "A shelf with one book",
+    screenshotSingleCaption: "Your collection at a glance",
+    screenshotCollectionAlt: "A full shelf in BookAlcove",
+    screenshotCollectionCaption: "A home for your whole collection",
+    screenshotWishlistAlt: "Books on the BookAlcove wishlist",
+    screenshotWishlistCaption: "Keep track of your next discoveries",
     themeAutumnAlt: "A warm shelf design in autumn colors",
     themeAutumnCaption: "Cozy autumn",
     themeBlossomAlt: "A green shelf design with blossoms",
@@ -228,15 +250,14 @@ function setLanguage(language) {
     }
   });
 
-  document.querySelectorAll("[data-slider-dot]").forEach((button) => {
-    const slideNumber = Number(button.dataset.sliderDot) + 1;
-    button.setAttribute("aria-label", `${translations[selected].sliderSlideLabel} ${slideNumber}`);
-  });
-
-  document.querySelectorAll("[data-slider-count]").forEach((counter) => {
-    counter.textContent = translations[selected].sliderStatus
-      .replace("{current}", counter.dataset.current || "1")
-      .replace("{total}", counter.dataset.total || "1");
+  document.querySelectorAll("[data-slider-toggle]").forEach((button) => {
+    const paused = button.closest("[data-carousel]").dataset.paused === "true";
+    const action = paused ? "Resume" : "Pause";
+    button.setAttribute("aria-label", translations[selected][`slider${action}Label`]);
+    button.setAttribute("aria-pressed", String(paused));
+    button.querySelector("[data-slider-toggle-label]").textContent =
+      translations[selected][`slider${action}Button`];
+    button.querySelector(".slider-toggle-icon").textContent = paused ? "▶" : "Ⅱ";
   });
 
   document.querySelectorAll("[data-language]").forEach((button) => {
@@ -252,54 +273,25 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 
 function initializeCarousels() {
   document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-    const slides = Array.from(carousel.querySelectorAll("[data-slide]"));
-    const dotsContainer = carousel.querySelector("[data-slider-dots]");
-    const counter = carousel.querySelector("[data-slider-count]");
-    const dots = slides.map((slide, index) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "slider-dot";
-      dot.dataset.sliderDot = String(index);
-      dot.setAttribute("aria-pressed", "false");
-      dot.addEventListener("click", () => showSlide(index));
-      dotsContainer.append(dot);
-      return dot;
+    const track = carousel.querySelector("[data-slider-track]");
+    const group = carousel.querySelector("[data-slider-group]");
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute("aria-hidden", "true");
+    duplicate.querySelectorAll("img").forEach((image) => {
+      image.alt = "";
     });
-    let currentIndex = 0;
+    track.append(duplicate);
 
-    function showSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const isCurrent = slideIndex === currentIndex;
-        slide.hidden = !isCurrent;
-        slide.setAttribute("aria-hidden", String(!isCurrent));
-        dots[slideIndex].setAttribute("aria-pressed", String(isCurrent));
-      });
+    const toggle = carousel.querySelector("[data-slider-toggle]");
+    toggle.addEventListener("click", () => {
+      carousel.dataset.paused = String(carousel.dataset.paused !== "true");
+      setLanguage(document.documentElement.lang);
+    });
 
-      const selected = document.documentElement.lang === "en" ? "en" : "de";
-      counter.dataset.current = String(currentIndex + 1);
-      counter.dataset.total = String(slides.length);
-      counter.textContent = translations[selected].sliderStatus
-        .replace("{current}", String(currentIndex + 1))
-        .replace("{total}", String(slides.length));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      carousel.dataset.paused = "true";
     }
-
-    carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => {
-      showSlide(currentIndex - 1);
-    });
-    carousel.querySelector("[data-carousel-next]").addEventListener("click", () => {
-      showSlide(currentIndex + 1);
-    });
-    carousel.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        showSlide(currentIndex - 1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        showSlide(currentIndex + 1);
-      }
-    });
-    showSlide(currentIndex);
+    carousel.dataset.ready = "true";
   });
 }
 
