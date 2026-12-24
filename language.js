@@ -4,9 +4,14 @@ const translations = {
     appIconAlt: "App-Icon BookAlcove",
     heroDescription: "Sammle, organisiere und entdecke deine Bücher – an einem Ort, der sich wie deiner anfühlt.",
     galleryEyebrow: "Ein Blick in die App",
-    galleryTitle: "Deine Bücher, dein persönliches Regal",
-    galleryDescription: "Entdecke die wichtigsten Funktionen von BookAlcove.",
-    galleryLabel: "BookAlcove App-Screenshots",
+    galleryTitle: "Dein persönlicher Rückzugsort für Bücher",
+    galleryDescription: "Blättere durch die App-Ansichten und entdecke verschiedene Regaldesigns.",
+    sliderLabel: "BookAlcove-Bildergalerie",
+    sliderPrevious: "Vorheriges Bild",
+    sliderNext: "Nächstes Bild",
+    sliderDotsLabel: "Bild auswählen",
+    sliderSlideLabel: "Bild anzeigen",
+    sliderStatus: "Bild {current} von {total}",
     screenshotEmptyAlt: "Leeres Bücherregal in BookAlcove",
     screenshotEmptyCaption: "Starte mit deinem eigenen Bücherregal",
     screenshotAddAlt: "Ein neues Buch per ISBN hinzufügen",
@@ -17,10 +22,6 @@ const translations = {
     screenshotCollectionCaption: "Ein Zuhause für deine ganze Sammlung",
     screenshotWishlistAlt: "Bücher auf der BookAlcove-Wunschliste",
     screenshotWishlistCaption: "Behalte deine nächsten Entdeckungen im Blick",
-    themesEyebrow: "Dein Regal, dein Stil",
-    themesTitle: "Mach es dir gemütlich",
-    themesDescription: "Stimmungsvolle Regaldesigns geben deiner digitalen Bibliothek eine persönliche Note.",
-    themesLabel: "Regaldesigns",
     themeAutumnAlt: "Warmes Regaldesign mit Herbstfarben",
     themeAutumnCaption: "Warme Herbststimmung",
     themeBlossomAlt: "Grünes Regaldesign mit Blüten",
@@ -109,9 +110,14 @@ const translations = {
     appIconAlt: "BookAlcove app icon",
     heroDescription: "Collect, organize, and discover your books in a space that feels like yours.",
     galleryEyebrow: "Take a look inside",
-    galleryTitle: "Your books, your own little alcove",
-    galleryDescription: "Explore the features that make BookAlcove your personal library.",
-    galleryLabel: "BookAlcove app screenshots",
+    galleryTitle: "Your personal reading retreat",
+    galleryDescription: "Browse the app screens and discover the different shelf designs.",
+    sliderLabel: "BookAlcove image gallery",
+    sliderPrevious: "Previous image",
+    sliderNext: "Next image",
+    sliderDotsLabel: "Choose an image",
+    sliderSlideLabel: "Show image",
+    sliderStatus: "Image {current} of {total}",
     screenshotEmptyAlt: "An empty shelf in BookAlcove",
     screenshotEmptyCaption: "Start with a shelf of your own",
     screenshotAddAlt: "Adding a new book by ISBN",
@@ -122,10 +128,6 @@ const translations = {
     screenshotCollectionCaption: "A home for your whole collection",
     screenshotWishlistAlt: "Books on the BookAlcove wishlist",
     screenshotWishlistCaption: "Keep track of your next discoveries",
-    themesEyebrow: "Your shelf, your style",
-    themesTitle: "Make yourself at home",
-    themesDescription: "Atmospheric shelf designs give your digital library a personal touch.",
-    themesLabel: "Shelf designs",
     themeAutumnAlt: "A warm shelf design in autumn colors",
     themeAutumnCaption: "Cozy autumn",
     themeBlossomAlt: "A green shelf design with blossoms",
@@ -246,6 +248,17 @@ function setLanguage(language) {
     }
   });
 
+  document.querySelectorAll("[data-slider-dot]").forEach((button) => {
+    const slideNumber = Number(button.dataset.sliderDot) + 1;
+    button.setAttribute("aria-label", `${translations[selected].sliderSlideLabel} ${slideNumber}`);
+  });
+
+  document.querySelectorAll("[data-slider-count]").forEach((counter) => {
+    counter.textContent = translations[selected].sliderStatus
+      .replace("{current}", counter.dataset.current || "1")
+      .replace("{total}", counter.dataset.total || "1");
+  });
+
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.language === selected));
   });
@@ -257,6 +270,60 @@ document.querySelectorAll("[data-language]").forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
+function initializeCarousels() {
+  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll("[data-slide]"));
+    const dotsContainer = carousel.querySelector("[data-slider-dots]");
+    const counter = carousel.querySelector("[data-slider-count]");
+    const dots = slides.map((slide, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "slider-dot";
+      dot.dataset.sliderDot = String(index);
+      dot.setAttribute("aria-pressed", "false");
+      dot.addEventListener("click", () => showSlide(index));
+      dotsContainer.append(dot);
+      return dot;
+    });
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const isCurrent = slideIndex === currentIndex;
+        slide.hidden = !isCurrent;
+        slide.setAttribute("aria-hidden", String(!isCurrent));
+        dots[slideIndex].setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      const selected = document.documentElement.lang === "en" ? "en" : "de";
+      counter.dataset.current = String(currentIndex + 1);
+      counter.dataset.total = String(slides.length);
+      counter.textContent = translations[selected].sliderStatus
+        .replace("{current}", String(currentIndex + 1))
+        .replace("{total}", String(slides.length));
+    }
+
+    carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => {
+      showSlide(currentIndex - 1);
+    });
+    carousel.querySelector("[data-carousel-next]").addEventListener("click", () => {
+      showSlide(currentIndex + 1);
+    });
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showSlide(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showSlide(currentIndex + 1);
+      }
+    });
+    showSlide(currentIndex);
+  });
+}
+
+initializeCarousels();
 setLanguage(localStorage.getItem("bookalcove-language") || "de");
 
 function getRecipientAddress() {

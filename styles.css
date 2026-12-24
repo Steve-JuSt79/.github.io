@@ -205,60 +205,140 @@ a {
   color: var(--muted);
 }
 
-.gallery {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  padding: 8px 4px 24px;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: 4px;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--accent-light) transparent;
-}
-
-.gallery:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 12px;
-}
-
-.gallery-card {
-  flex: 0 0 clamp(230px, 26vw, 290px);
-  overflow: hidden;
-  margin: 0;
+.app-slider {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: clamp(8px, 2vw, 22px);
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px);
   border: 1px solid var(--border);
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: 0 12px 30px rgba(64, 46, 36, 0.1);
-  scroll-snap-align: start;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border-radius: 28px;
+  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--accent-light) 10%, var(--surface)));
+  box-shadow: 0 16px 42px rgba(64, 46, 36, 0.1);
 }
 
-.gallery-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(64, 46, 36, 0.16);
+.slider-main {
+  min-width: 0;
 }
 
-.gallery-card img {
+.slider-stage {
+  display: grid;
+  justify-items: center;
+}
+
+.slider-slide {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 0;
+  animation: slide-arrive 220ms ease-out;
+}
+
+.slider-slide[hidden] {
+  display: none;
+}
+
+.slider-slide[hidden] {
+  display: none;
+}
+
+.slider-slide img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: min(100%, 220px);
+  max-height: min(58vh, 460px);
   aspect-ratio: 1206 / 2622;
-  object-fit: cover;
+  border-radius: 24px;
   background: var(--background);
+  object-fit: cover;
+  box-shadow: 0 18px 42px rgba(34, 24, 16, 0.22);
 }
 
-.gallery-card figcaption {
-  min-height: 74px;
-  padding: 16px 18px 18px;
+.slider-slide figcaption {
+  min-height: 44px;
+  max-width: 34ch;
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
+  text-align: center;
 }
 
-.theme-gallery .gallery-card {
-  flex-basis: clamp(230px, 28vw, 320px);
+.slider-arrow {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 6px 16px rgba(64, 46, 36, 0.1);
+  cursor: pointer;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.slider-arrow:hover {
+  transform: scale(1.06);
+  background: color-mix(in srgb, var(--accent-light) 18%, var(--surface));
+}
+
+.slider-arrow:focus-visible,
+.slider-dot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.slider-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slider-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.slider-dot[aria-pressed="true"] {
+  transform: scale(1.35);
+  background: var(--accent);
+}
+
+.slider-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes slide-arrive {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .content {
@@ -389,13 +469,28 @@ a {
     border-radius: 19px;
   }
 
-  .gallery {
-    gap: 14px;
+  .app-slider {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: 6px;
+    padding: 14px 10px;
+    border-radius: 22px;
   }
 
-  .gallery-card,
-  .theme-gallery .gallery-card {
-    flex-basis: min(76vw, 290px);
+  .slider-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 1.7rem;
+  }
+
+  .slider-slide img {
+    width: min(100%, 190px);
+    max-height: min(58vh, 420px);
+    border-radius: 20px;
+  }
+
+  .slider-navigation {
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .showcase {
@@ -428,5 +523,14 @@ a {
 
   .language-switch button[aria-pressed="true"] {
     color: #2b2118;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-slide,
+  .slider-arrow,
+  .slider-dot {
+    animation: none;
+    transition: none;
   }
 }
