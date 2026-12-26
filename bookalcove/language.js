@@ -364,23 +364,17 @@ function initializeCarousels() {
 initializeCarousels();
 setLanguage(localStorage.getItem("bookalcove-language") || "de");
 
-function getRecipientAddress() {
-  const recipientParts = [
-    [98, 111, 111, 107, 97, 108, 99, 111, 118, 101],
-    [46],
-    [115, 117, 112, 112, 111, 114, 116],
-    [64],
-    [105, 99, 108, 111, 117, 100],
-    [46],
-    [99, 111, 109]
-  ];
+function getRecipientAddress(page) {
+  const recipientParts = page === "imprint"
+    ? [[115, 117, 112, 112, 111, 114, 116], [64], [103, 101, 116, 115, 116, 101, 118, 101, 115], [46], [97, 112, 112]]
+    : [[98, 111, 111, 107, 97, 108, 99, 111, 118, 101], [64], [103, 101, 116, 115, 116, 101, 118, 101, 115], [46], [97, 112, 112]];
   return recipientParts
     .map((part) => String.fromCharCode(...part))
     .join("");
 }
 
 document.querySelectorAll("[data-imprint-email]").forEach((link) => {
-  const address = getRecipientAddress();
+  const address = getRecipientAddress(document.body.dataset.page);
   link.href = `mailto:${address}`;
   const canvas = link.querySelector("canvas");
   const accessibleText = link.querySelector("[data-email-accessible]");
@@ -416,6 +410,6 @@ document.querySelectorAll("[data-email-button]").forEach((button) => {
     const subjectKey = page === "privacy" ? "mailSubjectPrivacy" : "mailSubjectSupport";
     const subject = translations[selected][subjectKey];
     window.location.href =
-      `mailto:${getRecipientAddress()}?subject=${encodeURIComponent(subject)}`;
+      `mailto:${getRecipientAddress(page)}?subject=${encodeURIComponent(subject)}`;
   });
 });
