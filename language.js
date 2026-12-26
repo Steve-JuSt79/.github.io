@@ -34,7 +34,6 @@ const translations = {
     changelogDescription: "Neue Funktionen und Verbesserungen",
     changelogPageTitle: "Changelog",
     changelogIntro: "Neuigkeiten, Verbesserungen und Fehlerbehebungen für BookAlcove.",
-    appStoreBadgeAlt: "Laden im App Store",
     changelogUpcomingTitle: "Version 1.0.1",
     changelogUpcomingLabel: "Demnächst",
     changelogWidgetBugfix: "Widget-Bugfix: Anzeige und Aktualisierung funktionieren wieder wie erwartet.",
@@ -174,7 +173,6 @@ const translations = {
     changelogDescription: "New features and improvements",
     changelogPageTitle: "Changelog",
     changelogIntro: "News, improvements, and bug fixes for BookAlcove.",
-    appStoreBadgeAlt: "Download on the App Store",
     changelogUpcomingTitle: "Version 1.0.1",
     changelogUpcomingLabel: "Coming Soon",
     changelogWidgetBugfix: "Widget bug fix: Display and updates work as expected again.",
@@ -316,11 +314,6 @@ function setLanguage(language) {
     if (translations[selected][key]) {
       element.setAttribute("alt", translations[selected][key]);
     }
-  });
-
-  document.querySelectorAll("[data-app-store-badge]").forEach((badge) => {
-    badge.src = `https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${selected === "de" ? "de-de" : "en-us"}?size=250x83`;
-    badge.alt = translations[selected].appStoreBadgeAlt;
   });
 
   document.querySelectorAll("[data-slider-toggle]").forEach((button) => {

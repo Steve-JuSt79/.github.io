@@ -225,6 +225,11 @@ a[data-imprint-email] {
   height: auto;
 }
 
+html[lang="de"] .app-store-badge img[lang="en"],
+html[lang="en"] .app-store-badge img[lang="de"] {
+  display: none;
+}
+
 .showcase {
   margin-bottom: 48px;
 }
