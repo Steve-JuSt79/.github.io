@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BookAlcove</title>
+    <meta name="description" content="Support, Datenschutzhinweise und Impressum für die App BookAlcove.">
+    <link rel="icon" href="images/appicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/appicon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="index">
+    <div class="language-switch" aria-label="Sprache">
+      <button type="button" data-language="de" aria-pressed="true">DE</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <main class="page home-page">
+      <header class="hero home-hero">
+        <img class="app-icon" src="images/appicon.png" alt="App-Icon BookAlcove" data-i18n-alt="appIconAlt">
+        <div class="hero-copy">
+          <p class="eyebrow">BookAlcove</p>
+          <h1 data-i18n="indexTitle">Dein digitales Bücherregal</h1>
+          <p class="hero-description" data-i18n="heroDescription">Sammle, organisiere und entdecke deine Bücher – an einem Ort, der sich wie deiner anfühlt.</p>
+        </div>
+      </header>
+
+      <section class="showcase" aria-labelledby="galleryTitle">
+        <div class="showcase-heading">
+          <p class="eyebrow" data-i18n="galleryEyebrow">Dein Regal, dein Stil</p>
+          <h2 id="galleryTitle" data-i18n="galleryTitle">Mach es dir gemütlich</h2>
+          <p data-i18n="galleryDescription">Entdecke die saisonalen Regaldesigns von BookAlcove.</p>
+        </div>
+        <div class="app-slider" role="region" aria-label="BookAlcove-Bildergalerie" data-i18n-aria="sliderLabel" data-carousel data-paused="false">
+          <div class="slider-viewport" tabindex="0" aria-label="Bildergalerie horizontal verschieben" data-i18n-aria="sliderViewport">
+            <div class="slider-track" data-slider-track>
+              <div class="slider-group" data-slider-group>
+                <figure class="slider-card">
+                  <img src="images/proContent1.png" alt="Warmes Regaldesign mit Herbstfarben" data-i18n-alt="themeAutumnAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="themeAutumnCaption">Warme Herbststimmung</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/proContent2.png" alt="Grünes Regaldesign mit Blüten" data-i18n-alt="themeBlossomAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="themeBlossomCaption">Frühlingshafte Blüten</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/proContent3.png" alt="Blaues Regaldesign mit winterlichen Lichtern" data-i18n-alt="themeWinterAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="themeWinterCaption">Winterliche Lichter</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/Screenshot%20iPhone%2018%20Pro%2024.12.2026%20at%2018.38.10.png" alt="Leeres Bücherregal in BookAlcove" data-i18n-alt="screenshotEmptyAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="screenshotEmptyCaption">Starte mit deinem eigenen Bücherregal</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/Screenshot%20iPhone%2018%20Pro%2024.12.2026%20at%2018.39.32.png" alt="Ein neues Buch per ISBN hinzufügen" data-i18n-alt="screenshotAddAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="screenshotAddCaption">Bücher schnell per ISBN erfassen</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/Screenshot%20iPhone%2018%20Pro%2024.12.2026%20at%2018.39.50.png" alt="Bücherregal mit einem Buch" data-i18n-alt="screenshotSingleAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="screenshotSingleCaption">Deine Sammlung auf einen Blick</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/Screenshot%20iPhone%2018%20Pro%2024.12.2026%20at%2018.40.29.png" alt="Gefülltes Bücherregal in BookAlcove" data-i18n-alt="screenshotCollectionAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="screenshotCollectionCaption">Ein Zuhause für deine ganze Sammlung</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <img src="images/Screenshot%20iPhone%2018%20Pro%2024.12.2026%20at%2018.41.10.png" alt="Bücher auf der BookAlcove-Wunschliste" data-i18n-alt="screenshotWishlistAlt" loading="lazy" decoding="async">
+                  <figcaption data-i18n="screenshotWishlistCaption">Behalte deine nächsten Entdeckungen im Blick</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <span class="slider-status" data-i18n="sliderStatus">8 Einblicke</span>
+            <button type="button" class="slider-toggle" data-slider-toggle aria-pressed="false" aria-label="Slider pausieren">
+              <span class="slider-toggle-icon" aria-hidden="true">Ⅱ</span>
+              <span data-slider-toggle-label data-i18n="sliderPauseButton">Pause</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="card-grid" aria-label="App-Informationen" data-i18n-aria="navigationLabel">
+        <a class="card" href="changelog.html">
+          <span data-i18n="changelogTitle">Changelog</span>
+          <small data-i18n="changelogDescription">Neue Funktionen und Verbesserungen</small>
+        </a>
+        <a class="card" href="datenschutz.html">
+          <span data-i18n="privacyTitle">Datenschutzerklärung</span>
+          <small data-i18n="privacyDescription">Informationen zur Datenverarbeitung</small>
+        </a>
+        <a class="card" href="support.html">
+          <span data-i18n="supportTitle">Support &amp; FAQ</span>
+          <small data-i18n="supportDescription">Hilfe, häufige Fragen und Kontakt</small>
+        </a>
+        <a class="card" href="impressum.html">
+          <span data-i18n="imprintTitle">Impressum</span>
+          <small data-i18n="imprintDescription">Angaben gemäß § 5 ECG</small>
+        </a>
+      </nav>
+    </main>
+    <script src="language.js"></script>
+  </body>
+</html>
