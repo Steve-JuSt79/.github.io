@@ -180,7 +180,7 @@ a[data-imprint-email] {
 
 .home-hero {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 28px;
   align-items: center;
   margin-bottom: 48px;
@@ -189,6 +189,12 @@ a[data-imprint-email] {
   border-radius: 30px;
   background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent-light) 14%, var(--surface)));
   box-shadow: 0 18px 48px rgba(64, 46, 36, 0.1);
+}
+
+.app-branding {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
 }
 
 .home-hero .app-icon {
@@ -210,7 +216,6 @@ a[data-imprint-email] {
 
 .app-store-badge {
   display: inline-block;
-  margin-top: 20px;
   line-height: 0;
 }
 
@@ -525,7 +530,7 @@ a[data-imprint-email] {
   }
 
   .home-hero {
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 18px;
     margin-bottom: 36px;
     padding: 22px;
@@ -536,6 +541,10 @@ a[data-imprint-email] {
     width: 76px;
     height: 76px;
     border-radius: 19px;
+  }
+
+  .app-branding {
+    justify-self: start;
   }
 
   .app-slider {
