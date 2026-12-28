@@ -3,12 +3,52 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <link rel="canonical" href="../impressum.html">
-    <meta http-equiv="refresh" content="0; url=../impressum.html?from=bookalcove">
-    <title>Impressum – Apps &amp; Projekte</title>
+    <title>Impressum – BookAlcove</title>
+    <meta name="description" content="Impressum und Anbieterkennzeichnung für BookAlcove.">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/appicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/appicon.png">
+    <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
-    <p>Das Impressum ist jetzt zentral verfügbar: <a href="../impressum.html?from=bookalcove">Impressum öffnen</a>.</p>
+  <body data-page="imprint">
+    <div class="language-switch" aria-label="Sprache">
+      <button type="button" data-language="de" aria-pressed="true">DE</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <main class="page content">
+      <a class="back" href="index.html" data-i18n="back">Zurück zur Übersicht</a>
+      <p class="eyebrow">BookAlcove</p>
+      <h1 data-i18n="imprintPageTitle">Impressum</h1>
+
+      <h2 data-i18n="imprintProviderTitle">Angaben gemäß § 5 ECG / § 25 MedienG</h2>
+      <p>
+        <strong data-i18n="controllerName">Steffen Eichler</strong><br>
+        Pacherstrasse 24<br>
+        6020 Innsbruck<br>
+        <span data-i18n="countryLabel">Österreich</span>
+      </p>
+
+      <h2 data-i18n="imprintContactTitle">Kontakt</h2>
+      <p class="imprint-email">
+        <span data-i18n="emailLabel">E-Mail</span>:
+        <a data-imprint-email>
+          <canvas id="mail-img" height="24" aria-hidden="true"></canvas>
+          <span class="sr-only" data-email-accessible></span>
+        </a>
+      </p>
+      <p><button type="button" class="button" data-email-button data-i18n="emailButton">E-Mail verfassen</button></p>
+
+      <h2 data-i18n="imprintDisclaimerTitle">Haftung für Links &amp; Inhalte</h2>
+      <p data-i18n="imprintDisclaimerText">
+        Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.
+      </p>
+
+      <h2 data-i18n="imprintDisputeTitle">Verbraucherstreitbeilegung</h2>
+      <p data-i18n="imprintDisputeText">
+        Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+    </main>
+    <script src="language.js?v=imprint-1"></script>
   </body>
 </html>

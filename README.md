@@ -8,4 +8,4 @@ Statische GitHub-Pages-Seiten für die App **BookAlcove**:
 - [`changelog.html`](changelog.html) – Changelog
 - `images/` – App-Icon und App-Screenshots
 
-Die App-Seiten und benötigten Assets liegen zusätzlich unter [`bookalcove/`](bookalcove/). Das gemeinsame Impressum liegt zentral im Root und wird von der Hauptseite sowie den BookAlcove-Seiten verlinkt.
+Die App-Seiten und benötigten Assets liegen zusätzlich unter [`bookalcove/`](bookalcove/). Das Impressum ist sowohl auf der Hauptseite als auch innerhalb der BookAlcove-Unterseite mit passendem Zurück-Link erreichbar.
