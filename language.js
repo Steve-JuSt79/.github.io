@@ -1,6 +1,7 @@
 const translations = {
   de: {
     appsEyebrow: "Apps & Projekte",
+    imprintAppEyebrow: "BookAlcove",
     appsTitle: "Apps, die deinen Alltag bereichern",
     appsIntro: "Entdecke Apps, die den Alltag ein bisschen schöner machen.",
     appsSectionTitle: "Meine Apps",
@@ -9,6 +10,7 @@ const translations = {
     appsDocumentTitle: "Apps & Projekte",
     appsMetaDescription: "Entdecke Apps und Projekte von Steve.",
     languageSwitchLabel: "Sprache",
+    backToBookAlcove: "Zurück zu BookAlcove",
     indexTitle: "Dein digitales Bücherregal",
     appIconAlt: "App-Icon BookAlcove",
     heroDescription: "Sammle, organisiere und entdecke deine Bücher – an einem Ort, der sich wie deiner anfühlt.",
@@ -156,6 +158,7 @@ const translations = {
   },
   en: {
     appsEyebrow: "Apps & Projects",
+    imprintAppEyebrow: "BookAlcove",
     appsTitle: "Apps made to brighten your day",
     appsIntro: "Discover apps designed to make everyday life a little better.",
     appsSectionTitle: "My Apps",
@@ -164,6 +167,7 @@ const translations = {
     appsDocumentTitle: "Apps & Projects",
     appsMetaDescription: "Discover apps and projects by Steve.",
     languageSwitchLabel: "Language",
+    backToBookAlcove: "Back to BookAlcove",
     indexTitle: "Your personal library",
     appIconAlt: "BookAlcove app icon",
     heroDescription: "Collect, organize, and discover your books in a space that feels like yours.",
@@ -324,6 +328,16 @@ function setLanguage(language) {
     document.title = `Support – BookAlcove`;
   } else if (page === "imprint") {
     document.title = selected === "de" ? "Impressum – Apps & Projekte" : "Legal Notice – Apps & Projects";
+    const fromBookAlcove = new URLSearchParams(window.location.search).get("from") === "bookalcove";
+    const imprintBack = document.querySelector("[data-imprint-back]");
+    const imprintEyebrow = document.querySelector("[data-imprint-eyebrow]");
+    if (imprintBack) {
+      imprintBack.href = fromBookAlcove ? "bookalcove/" : "index.html";
+      imprintBack.dataset.i18n = fromBookAlcove ? "backToBookAlcove" : "back";
+    }
+    if (imprintEyebrow) {
+      imprintEyebrow.dataset.i18n = fromBookAlcove ? "imprintAppEyebrow" : "appsEyebrow";
+    }
   } else if (page === "changelog") {
     document.title = `Changelog – BookAlcove`;
   } else {
