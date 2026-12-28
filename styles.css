@@ -226,9 +226,16 @@ a[data-imprint-email] {
   width: 76px;
   height: 76px;
   border: 1px solid rgba(64, 46, 36, 0.14);
-  border-radius: 20px;
+  border-radius: 19px;
   object-fit: cover;
   box-shadow: 0 8px 20px rgba(64, 46, 36, 0.14);
+}
+
+.app-link-icon {
+  display: block;
+  flex: 0 0 76px;
+  overflow: hidden;
+  border-radius: 19px;
 }
 
 .app-link-copy {
