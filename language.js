@@ -1,5 +1,15 @@
 const translations = {
   de: {
+    appsEyebrow: "Apps & Projekte",
+    appsTitle: "Apps, die deinen Alltag bereichern",
+    appsIntro: "Entdecke Apps, die den Alltag ein bisschen schöner machen.",
+    appsSectionTitle: "Meine Apps",
+    bookAlcoveDescription: "Dein digitales Bücherregal: Bücher sammeln, organisieren und entdecken.",
+    appExplore: "App entdecken",
+    appsNote: "Weitere Apps werden hier ergänzt.",
+    appsDocumentTitle: "Apps & Projekte",
+    appsMetaDescription: "Entdecke Apps und Projekte von Steve.",
+    languageSwitchLabel: "Sprache",
     indexTitle: "Dein digitales Bücherregal",
     appIconAlt: "App-Icon BookAlcove",
     heroDescription: "Sammle, organisiere und entdecke deine Bücher – an einem Ort, der sich wie deiner anfühlt.",
@@ -146,6 +156,16 @@ const translations = {
     imprintDisputeText: "Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
   },
   en: {
+    appsEyebrow: "Apps & Projects",
+    appsTitle: "Apps made to brighten your day",
+    appsIntro: "Discover apps designed to make everyday life a little better.",
+    appsSectionTitle: "My Apps",
+    bookAlcoveDescription: "Your digital bookshelf: collect, organize, and discover books.",
+    appExplore: "Explore app",
+    appsNote: "More apps will be added here.",
+    appsDocumentTitle: "Apps & Projects",
+    appsMetaDescription: "Discover apps and projects by Steve.",
+    languageSwitchLabel: "Language",
     indexTitle: "Your personal library",
     appIconAlt: "BookAlcove app icon",
     heroDescription: "Collect, organize, and discover your books in a space that feels like yours.",
@@ -297,7 +317,10 @@ function setLanguage(language) {
   const selected = translations[language] ? language : "de";
   document.documentElement.lang = selected;
   const page = document.body.dataset.page;
-  if (page === "privacy") {
+  if (page === "apps") {
+    document.title = translations[selected].appsDocumentTitle;
+    document.querySelector('meta[name="description"]').setAttribute("content", translations[selected].appsMetaDescription);
+  } else if (page === "privacy") {
     document.title = `${selected === "de" ? "Datenschutzerklärung" : "Privacy Policy"} – BookAlcove`;
   } else if (page === "support") {
     document.title = `Support – BookAlcove`;
