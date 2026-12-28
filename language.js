@@ -323,7 +323,7 @@ function setLanguage(language) {
   } else if (page === "support") {
     document.title = `Support – BookAlcove`;
   } else if (page === "imprint") {
-    document.title = `${selected === "de" ? "Impressum" : "Legal Notice"} – BookAlcove`;
+    document.title = selected === "de" ? "Impressum – Apps & Projekte" : "Legal Notice – Apps & Projects";
   } else if (page === "changelog") {
     document.title = `Changelog – BookAlcove`;
   } else {
