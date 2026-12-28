@@ -252,17 +252,42 @@ a[data-imprint-email] {
 }
 
 .app-placeholder-icon {
-  display: grid;
+  position: relative;
+  display: block;
   width: 76px;
   height: 76px;
   flex: 0 0 76px;
-  place-items: center;
-  border: 1px solid var(--border);
+  overflow: hidden;
+  border: 1px solid rgba(64, 46, 36, 0.14);
   border-radius: 19px;
-  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--accent-light) 24%, var(--surface)));
-  color: var(--accent);
-  font-size: 2rem;
-  font-weight: 400;
+  background: linear-gradient(145deg, #f8ebd4, #d9b98b);
+  box-shadow: 0 8px 20px rgba(64, 46, 36, 0.14);
+}
+
+.app-placeholder-icon::before,
+.app-placeholder-icon::after {
+  position: absolute;
+  display: block;
+  content: "";
+}
+
+.app-placeholder-icon::before {
+  top: -13px;
+  right: -9px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.app-placeholder-icon::after {
+  bottom: -16px;
+  left: -9px;
+  width: 57px;
+  height: 49px;
+  transform: rotate(-28deg);
+  border-radius: 48% 52% 32% 58%;
+  background: rgba(118, 82, 60, 0.32);
 }
 
 .coming-soon-badge {
