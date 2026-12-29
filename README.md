@@ -1,11 +1,10 @@
 # .github.io
 
-Statische GitHub-Pages-Seiten für die App **BookAlcove**:
+Statische GitHub-Pages-Seiten für Apps und Projekte:
 
-- [`index.html`](index.html) – Übersicht
-- [`datenschutz.html`](datenschutz.html) – Datenschutzerklärung
-- [`support.html`](support.html) – Supportseite
-- [`changelog.html`](changelog.html) – Changelog
-- `images/` – App-Icon und App-Screenshots
+- [`index.html`](index.html) – App-Übersicht
+- [`impressum.html`](impressum.html) – gemeinsames Impressum
+- [`bookalcove/`](bookalcove/) – BookAlcove-App-Seite, Support, Datenschutz und Changelog
+- `images/` – App-Icons
 
-Die App-Seiten und benötigten Assets liegen zusätzlich unter [`bookalcove/`](bookalcove/). Das Impressum ist sowohl auf der Hauptseite als auch innerhalb der BookAlcove-Unterseite mit passendem Zurück-Link erreichbar.
+Die BookAlcove-Seiten und benötigten Assets liegen im eigenen Unterordner. Die App-Übersicht kann künftig um weitere Apps ergänzt werden.
