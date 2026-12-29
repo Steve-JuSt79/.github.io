@@ -769,3 +769,34 @@ html[lang="en"] .app-store-badge img[lang="de"] {
     display: none;
   }
 }
+
+:root{--background:#f5f6f8;--surface:#fff;--text:#171a21;--muted:#545c6b;--accent:#2f4a8a;--accent-light:#8a9bc4;--border:#dfe2e8;--on-accent:#fff;--shadow:0 1px 2px rgb(20 28 50/.07),0 16px 36px -18px rgb(20 28 50/.28)}
+body{background:var(--background);font-size:clamp(1rem,.96rem + .2vw,1.075rem);display:flex;flex-direction:column;min-height:100dvh}
+h1,h2{text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.page{padding-top:clamp(84px,12vw,128px)}
+.language-switch{position:absolute;top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));box-shadow:none}
+.language-switch button{min-height:44px}
+.language-switch button[aria-pressed="true"]{color:var(--on-accent)}
+.apps-page{flex:1;width:min(960px,calc(100% - 32px))}
+.apps-hero{margin-bottom:clamp(40px,7vw,72px)}
+.apps-hero h1{font-size:clamp(2.2rem,1.3rem + 4vw,4.2rem);max-width:16ch;line-height:1.08}
+.app-directory h2{font-size:1.25rem}
+.app-directory-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.app-link{border-radius:20px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}
+a.app-link:hover{transform:translateY(-4px);border-color:var(--accent-light)}
+a.app-link:active{transform:scale(.985)}
+.app-link-icon img{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+a.app-link:hover .app-link-icon img{transform:scale(1.06)}
+.app-coming-soon{background:transparent;border-style:dashed;box-shadow:none}
+.app-coming-soon:hover{transform:none}
+.site-footer a,.back{display:inline-flex;align-items:center;min-height:44px}
+.site-footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.content{max-width:720px}
+.button{min-height:48px;border-radius:999px;color:var(--on-accent)}
+.contact-form input,.contact-form textarea{font-size:max(16px,1em);min-height:48px}
+@media (max-width:420px){.app-link{flex-direction:column;align-items:flex-start}}
+@media (prefers-color-scheme:dark){:root{--background:#111318;--surface:#1b1e26;--text:#eef0f5;--muted:#adb4c3;--accent:#a9bdf5;--accent-light:#5d6f9f;--border:#30353f;--on-accent:#111a33;--shadow:0 16px 36px -18px rgb(0 0 0/.8)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.app-link .app-link-cta span{display:inline;margin:0;color:inherit;font:inherit}

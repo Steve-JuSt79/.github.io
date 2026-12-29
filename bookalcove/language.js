@@ -427,3 +427,10 @@ document.querySelectorAll("[data-email-button]").forEach((button) => {
       `mailto:${getRecipientAddress(page)}?subject=${encodeURIComponent(subject)}`;
   });
 });
+
+if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const applyLanguage = setLanguage;
+  setLanguage = (language) => {
+    document.startViewTransition(() => applyLanguage(language));
+  };
+}
