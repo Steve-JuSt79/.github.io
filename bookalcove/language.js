@@ -7,14 +7,10 @@ const translations = {
     galleryTitle: "Mach es dir gemütlich",
     galleryDescription: "Lass dich von den Regaldesigns inspirieren und wirf einen Blick in die App.",
     sliderLabel: "BookAlcove-Bildergalerie",
-    sliderViewport: "Bildergalerie horizontal verschieben",
-    sliderStatus: "6 neue App-Ansichten",
+    sliderViewport: "Automatisch laufende Bildergalerie",
+    sliderStatus: "7 neue App-Ansichten",
     designShelfAlt: "Einstellungen zum Gestalten des Bücherregals",
     designShelfCaption: "Gestalte dein Regal",
-    sliderPauseLabel: "Automatischen Bildlauf pausieren",
-    sliderResumeLabel: "Automatischen Bildlauf fortsetzen",
-    sliderPauseButton: "Pause",
-    sliderResumeButton: "Fortsetzen",
     screenshotEmptyAlt: "Leeres Bücherregal in BookAlcove",
     screenshotEmptyCaption: "Starte mit deinem eigenen Bücherregal",
     screenshotAddAlt: "Ein neues Buch per ISBN hinzufügen",
@@ -165,14 +161,10 @@ const translations = {
     galleryTitle: "Make yourself at home",
     galleryDescription: "Get inspired by the shelf designs and take a look inside the app.",
     sliderLabel: "BookAlcove image gallery",
-    sliderViewport: "Scroll the image gallery horizontally",
-    sliderStatus: "6 new app views",
+    sliderViewport: "Automatically scrolling image gallery",
+    sliderStatus: "7 new app views",
     designShelfAlt: "Shelf design settings",
     designShelfCaption: "Design your shelf",
-    sliderPauseLabel: "Pause automatic image scroll",
-    sliderResumeLabel: "Resume automatic image scroll",
-    sliderPauseButton: "Pause",
-    sliderResumeButton: "Resume",
     screenshotEmptyAlt: "An empty shelf in BookAlcove",
     screenshotEmptyCaption: "Start with a shelf of your own",
     screenshotAddAlt: "Adding a new book by ISBN",
@@ -354,16 +346,6 @@ function setLanguage(language) {
     }
   });
 
-  document.querySelectorAll("[data-slider-toggle]").forEach((button) => {
-    const paused = button.closest("[data-carousel]").dataset.paused === "true";
-    const action = paused ? "Resume" : "Pause";
-    button.setAttribute("aria-label", translations[selected][`slider${action}Label`]);
-    button.setAttribute("aria-pressed", String(paused));
-    button.querySelector("[data-slider-toggle-label]").textContent =
-      translations[selected][`slider${action}Button`];
-    button.querySelector(".slider-toggle-icon").textContent = paused ? "▶" : "Ⅱ";
-  });
-
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.language === selected));
   });
@@ -386,15 +368,6 @@ function initializeCarousels() {
     });
     track.append(duplicate);
 
-    const toggle = carousel.querySelector("[data-slider-toggle]");
-    toggle.addEventListener("click", () => {
-      carousel.dataset.paused = String(carousel.dataset.paused !== "true");
-      setLanguage(document.documentElement.lang);
-    });
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      carousel.dataset.paused = "true";
-    }
     carousel.dataset.ready = "true";
   });
 }

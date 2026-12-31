@@ -41,8 +41,8 @@
           <h2 id="galleryTitle" data-i18n="galleryTitle">Mach es dir gemütlich</h2>
           <p data-i18n="galleryDescription">Entdecke die saisonalen Regaldesigns von BookAlcove.</p>
         </div>
-        <div class="app-slider" role="region" aria-label="BookAlcove-Bildergalerie" data-i18n-aria="sliderLabel" data-carousel data-paused="false">
-          <div class="slider-viewport" tabindex="0" aria-label="Bildergalerie horizontal verschieben" data-i18n-aria="sliderViewport">
+        <div class="app-slider" role="region" aria-label="BookAlcove-Bildergalerie" data-i18n-aria="sliderLabel" data-carousel>
+          <div class="slider-viewport" aria-label="Bildergalerie" data-i18n-aria="sliderViewport">
             <div class="slider-track" data-slider-track>
               <div class="slider-group" data-slider-group>
                 <figure class="slider-card">
@@ -82,6 +82,13 @@
                 </figure>
                 <figure class="slider-card">
                   <picture>
+                    <source srcset="images/new-wishlist.webp" type="image/webp">
+                    <img src="images/new-wishlist.png" width="1206" height="2622" alt="Bücher auf der BookAlcove-Wunschliste" data-i18n-alt="screenshotWishlistAlt" loading="lazy" decoding="async">
+                  </picture>
+                  <figcaption data-i18n="screenshotWishlistCaption">Behalte deine nächsten Entdeckungen im Blick</figcaption>
+                </figure>
+                <figure class="slider-card">
+                  <picture>
                     <source srcset="images/new-add-book.webp" type="image/webp">
                     <img src="images/new-add-book.png" width="1206" height="2622" alt="Ein neues Buch per ISBN hinzufügen" data-i18n-alt="screenshotAddAlt" loading="lazy" decoding="async">
                   </picture>
@@ -91,11 +98,7 @@
             </div>
           </div>
           <div class="slider-controls">
-            <span class="slider-status" data-i18n="sliderStatus">6 neue App-Ansichten</span>
-            <button type="button" class="slider-toggle" data-slider-toggle aria-pressed="false" aria-label="Slider pausieren">
-              <span class="slider-toggle-icon" aria-hidden="true">Ⅱ</span>
-              <span data-slider-toggle-label data-i18n="sliderPauseButton">Pause</span>
-            </button>
+            <span class="slider-status" data-i18n="sliderStatus">7 neue App-Ansichten</span>
           </div>
         </div>
       </section>
