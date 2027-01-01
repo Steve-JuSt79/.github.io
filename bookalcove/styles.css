@@ -688,6 +688,7 @@ h2{font-size:clamp(1.35rem,1.15rem + 1vw,2rem);line-height:1.25}
 
 .app-slider .slider-group {
   flex: 0 0 auto;
+  padding-right: 0;
 }
 
 .app-slider:hover .slider-track,
