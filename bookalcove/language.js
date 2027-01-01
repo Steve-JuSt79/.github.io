@@ -33,13 +33,13 @@ const translations = {
     changelogPageTitle: "Changelog",
     changelogIntro: "Neuigkeiten, Verbesserungen und Fehlerbehebungen für BookAlcove.",
     changelog111Title: "Version 1.1.1",
-    changelog111Label: "Demnächst",
+    changelog111Label: "Jetzt live",
     changelog111BookData: "Fehlende Buchdaten wie Buchreihe und Höhe werden einmalig nachgeladen. Ohne Internet wird es später erneut versucht.",
     changelog111Backup: "Backup: Verschiedene Ausgaben eines Buches bleiben beim Wiederherstellen erhalten. Währung und Regaleinstellungen für das aufgeklappte iPhone Duo werden mitgesichert.",
     changelog111Widget: "Widget: Geänderte Cover werden jetzt richtig angezeigt.",
     changelog111Stability: "Weitere Verbesserungen bei Stabilität und Geschwindigkeit.",
     changelog11Title: "Version 1.1",
-    changelog11Label: "Jetzt live",
+    changelog11Label: "Version 1.1",
     changelog11DesignShelf: "Neu: „Regal gestalten“ mit Designs, Ansichten und Dekoration an einem Ort",
     changelog11TryProDesigns: "Pro-Designs vor dem Kauf am eigenen Regal ausprobieren",
     changelog11GroupSeries: "Buchreihen gruppieren und als Ganzes verschieben (Pro)",
@@ -187,13 +187,13 @@ const translations = {
     changelogPageTitle: "Changelog",
     changelogIntro: "News, improvements, and bug fixes for BookAlcove.",
     changelog111Title: "Version 1.1.1",
-    changelog111Label: "Soon",
+    changelog111Label: "Now Live",
     changelog111BookData: "Missing book data such as series and height is fetched once. If you’re offline, the app tries again later.",
     changelog111Backup: "Backup: Different editions of a book are kept when restoring. Currency and shelf settings for the unfolded iPhone Duo are now included.",
     changelog111Widget: "Widget: Changed covers now display correctly.",
     changelog111Stability: "Further stability and performance improvements.",
     changelog11Title: "Version 1.1",
-    changelog11Label: "Now Live",
+    changelog11Label: "Version 1.1",
     changelog11DesignShelf: "New: “Design Shelf” brings themes, views and decorations together",
     changelog11TryProDesigns: "Try Pro themes on your own shelf before buying",
     changelog11GroupSeries: "Group book series and move them as one (Pro)",
@@ -361,14 +361,35 @@ function initializeCarousels() {
   document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     const track = carousel.querySelector("[data-slider-track]");
     const group = carousel.querySelector("[data-slider-group]");
-    const duplicate = group.cloneNode(true);
-    duplicate.setAttribute("aria-hidden", "true");
-    duplicate.querySelectorAll("img").forEach((image) => {
-      image.alt = "";
-    });
-    track.append(duplicate);
+    const viewport = carousel.querySelector(".slider-viewport");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    carousel.dataset.ready = "true";
+    const updateLoop = () => {
+      track.querySelectorAll(".slider-group[aria-hidden='true']").forEach((copy) => copy.remove());
+      const groupWidth = group.getBoundingClientRect().width;
+
+      if (!groupWidth) return;
+
+      const copyCount = reducedMotion.matches
+        ? 0
+        : Math.max(1, Math.ceil(viewport.clientWidth / groupWidth));
+
+      for (let index = 0; index < copyCount; index += 1) {
+        const copy = group.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.querySelectorAll("img").forEach((image) => {
+          image.alt = "";
+        });
+        track.append(copy);
+      }
+
+      track.style.setProperty("--slider-distance", `-${groupWidth}px`);
+      carousel.dataset.ready = "true";
+    };
+
+    updateLoop();
+    new ResizeObserver(updateLoop).observe(viewport);
+    reducedMotion.addEventListener("change", updateLoop);
   });
 }
 

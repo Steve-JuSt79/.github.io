@@ -683,6 +683,17 @@ h2{font-size:clamp(1.35rem,1.15rem + 1vw,2rem);line-height:1.25}
 
 .app-slider .slider-track {
   animation: slider-marquee 56s linear infinite;
+  animation-play-state: running;
+}
+
+.app-slider .slider-group {
+  flex: 0 0 auto;
+}
+
+.app-slider:hover .slider-track,
+.slider-viewport:hover .slider-track,
+.slider-viewport:focus-within .slider-track {
+  animation-play-state: running;
 }
 
 .app-slider:hover .slider-track {
@@ -715,5 +726,11 @@ h2{font-size:clamp(1.35rem,1.15rem + 1vw,2rem);line-height:1.25}
 
   .app-slider .slider-group[aria-hidden="true"] {
     display: none;
+  }
+}
+
+@keyframes slider-marquee {
+  to {
+    transform: translateX(var(--slider-distance, -50%));
   }
 }
